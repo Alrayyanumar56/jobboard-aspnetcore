@@ -116,6 +116,12 @@ Every time I make a real architectural or design choice, log it here in 3-4 line
 **Why:** The same shape as the existing profile keeps the API predictable. Not forcing a profile avoids breaking existing employers.
 **Status:** Active
 
+### [2026-11-30] — Demo data: embedded JSON, validated by tests, seeded by an explicit command
+**Context:** The API needs realistic data for demos and for building the frontend.
+**Decision:** Fictional data in `Infrastructure/Seeding/demo-data.json`, embedded in the assembly. `DemoDataValidator` checks it against the API's rules (lengths, URLs, skills, status paths via `ApplicationStatusRules`, keys, dates) on every `dotnet test`. `DemoDataSeeder` runs only with `dotnet run -- --seed-demo-data`, writes accounts through `UserManager` and the rest in one transaction, and skips what already exists. The shared password comes from `DemoSeed:Password` in configuration. The two advertised demo accounts have lockout disabled.
+**Why:** The seeder writes directly (not through the handlers) because demo data needs past dates; validating the file first keeps the domain rules in force. Fictional companies avoid publishing fake job ads under real organisations' names. A command-line flag, unlike a config switch, can't re-run on every Azure restart. The test project references Infrastructure only for this, still with no database.
+**Status:** Active
+
 ### [2026-11-22] — CORS origins from configuration; `/health` without a database check
 **Context:** The React frontend runs on a different origin, so the browser blocks requests without CORS. Azure needs something to ping.
 **Decision:** One CORS policy whose origins come from `Cors:AllowedOrigins` (dev servers in `appsettings.Development.json`, the deployed frontend as `Cors__AllowedOrigins__0` on Azure). No credentials, because the JWT is sent in the `Authorization` header. `/health` is liveness only.

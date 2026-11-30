@@ -10,6 +10,12 @@
     <Folder Include="Migrations\" />
   </ItemGroup>
 
+  <!-- Demo data is compiled into the assembly, so it ships with the app (no file path to configure).
+       Read by Seeding/DemoDataLoader.cs under this fixed name. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Seeding\demo-data.json" LogicalName="JobBoard.DemoData.json" />
+  </ItemGroup>
+
   <!-- Identity (UserManager, AddIdentity) and IConfiguration come from the ASP.NET Core shared framework.
        Infrastructure is the layer that owns those framework concerns, so the reference lives here,
        not in Application. -->

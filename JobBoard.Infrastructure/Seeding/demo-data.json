@@ -1,0 +1,549 @@
+{
+  // Demo data for `dotnet run --project JobBoard.Api -- --seed-demo-data`.
+  // Companies and people are FICTIONAL. Emails use the reserved .test domain and websites the reserved
+  // .example domain, so nothing here points at a real organisation or inbox.
+  // Dates are offsets from the moment of seeding. Records refer to each other by "key".
+  // DemoDataValidator checks this file on every `dotnet test`.
+
+  "employers": [
+    {
+      "key": "margalla",
+      "email": "employer@demo.jobboard.test",
+      "isPublicDemo": true,
+      "companyName": "Margalla Systems",
+      "website": "https://margalla-systems.example",
+      "about": "A product engineering company building .NET and React software for logistics and retail clients in Pakistan and the Gulf. Around 120 engineers across Islamabad and Rawalpindi.",
+      "city": "Islamabad"
+    },
+    {
+      "key": "indus",
+      "email": "careers@induscodelabs.demo.jobboard.test",
+      "companyName": "Indus Code Labs",
+      "website": "https://induscodelabs.example",
+      "about": "Data and AI consultancy helping banks and telecoms turn their data into products. Offices in Karachi with a remote-first engineering team.",
+      "city": "Karachi"
+    },
+    {
+      "key": "ravi",
+      "email": "hr@ravidigital.demo.jobboard.test",
+      "companyName": "Ravi Digital",
+      "website": "https://ravidigital.example",
+      "about": "A Lahore digital agency for web, mobile and marketing work, serving local brands and international startups.",
+      "city": "Lahore"
+    },
+    {
+      "key": "khyber",
+      "email": "jobs@khybercloud.demo.jobboard.test",
+      "companyName": "Khyber Cloud Works",
+      "website": "https://khybercloud.example",
+      "about": "Managed cloud and network services for businesses in Khyber Pakhtunkhwa, with a growing remote DevOps team.",
+      "city": "Peshawar"
+    },
+    {
+      "key": "chenab",
+      "email": "hr@chenabanalytics.demo.jobboard.test",
+      "companyName": "Chenab Analytics",
+      "website": "https://chenabanalytics.example",
+      "about": "Reporting, ERP and analytics for textile and manufacturing companies in Faisalabad.",
+      "city": "Faisalabad"
+    },
+    {
+      "key": "potohar",
+      "email": "talent@potoharfintech.demo.jobboard.test",
+      "companyName": "Potohar Fintech",
+      "website": "https://potoharfintech.example",
+      "about": "Digital payments and lending platform. Security-conscious, mobile-first, based in Rawalpindi.",
+      "city": "Rawalpindi"
+    },
+    {
+      "key": "sutlej",
+      "email": "careers@sutlejagritech.demo.jobboard.test",
+      "companyName": "Sutlej AgriTech",
+      "website": "https://sutlejagritech.example",
+      "about": "Sensors, mapping and mobile apps that help farmers in South Punjab plan irrigation and harvests.",
+      "city": "Multan"
+    },
+    {
+      "key": "clifton",
+      "email": "hr@cliftonhealth.demo.jobboard.test",
+      "companyName": "Clifton Health Systems",
+      "website": "https://cliftonhealth.example",
+      "about": "Hospital information systems and lab integrations used by clinics across Sindh.",
+      "city": "Karachi"
+    }
+  ],
+
+  "jobs": [
+    {
+      "key": "m-dotnet-junior", "employer": "margalla",
+      "title": "Junior .NET Developer",
+      "description": "Join our logistics product team to build and maintain ASP.NET Core APIs. You will write features end to end with senior engineers, from database changes to tests. Good C# fundamentals and curiosity matter more than years of experience.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Islamabad", "experienceLevel": "Junior",
+      "salaryRange": "PKR 120,000 - 170,000", "postedDaysAgo": 14, "deadlineInDays": 16,
+      "skills": ["C#", "ASP.NET Core", "SQL Server", "Entity Framework Core", "Git"]
+    },
+    {
+      "key": "m-backend-senior", "employer": "margalla",
+      "title": "Senior Backend Engineer (.NET)",
+      "description": "Own the design of services that handle thousands of shipments a day. You will split a monolith into well-bounded services on Azure, mentor two junior engineers and keep performance and reliability high.",
+      "jobType": "FullTime", "jobLocation": "OnSite", "city": "Islamabad", "experienceLevel": "Senior",
+      "salaryRange": "PKR 450,000 - 600,000", "postedDaysAgo": 20, "deadlineInDays": 10,
+      "skills": ["C#", "ASP.NET Core", "Azure", "Microservices", "Docker", "SQL Server"]
+    },
+    {
+      "key": "m-react-mid", "employer": "margalla",
+      "title": "React Frontend Developer",
+      "description": "Build the dashboards our clients use every day. You will turn Figma designs into accessible React components with TypeScript and work closely with the backend team on API contracts.",
+      "jobType": "FullTime", "jobLocation": "Remote", "city": "Islamabad", "experienceLevel": "Mid",
+      "salaryRange": "PKR 220,000 - 300,000", "postedDaysAgo": 9,
+      "skills": ["React", "TypeScript", "JavaScript", "REST APIs", "Tailwind CSS"]
+    },
+    {
+      "key": "m-qa-mid", "employer": "margalla",
+      "title": "QA Automation Engineer",
+      "description": "Six-month contract to build an automated regression suite for our web and API products using Playwright and C#.",
+      "jobType": "Contract", "jobLocation": "Hybrid", "city": "Islamabad", "experienceLevel": "Mid",
+      "salaryRange": "PKR 200,000 - 260,000", "postedDaysAgo": 30, "deadlineInDays": -3,
+      "skills": ["Selenium", "Playwright", "C#", "API Testing"]
+    },
+    {
+      "key": "m-devops-intern", "employer": "margalla",
+      "title": "DevOps Intern",
+      "description": "Three-month paid internship. Learn how we build, containerise and deploy our services, and help automate the boring parts.",
+      "jobType": "PartTime", "jobLocation": "OnSite", "city": "Rawalpindi", "experienceLevel": "Entry",
+      "salaryRange": "PKR 40,000 stipend", "postedDaysAgo": 45, "closedDaysAgo": 5,
+      "skills": ["Linux", "Docker", "Git", "Bash"]
+    },
+    {
+      "key": "m-eng-manager", "employer": "margalla",
+      "title": "Engineering Manager",
+      "description": "Lead a team of eight engineers delivering our warehouse product. You will run planning, hire, grow people and stay close enough to the code to review designs.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Islamabad", "experienceLevel": "Lead",
+      "salaryRange": "PKR 750,000 - 950,000", "postedDaysAgo": 5, "deadlineInDays": 25,
+      "skills": ["Team Leadership", "Agile", "C#", "System Design"]
+    },
+
+    {
+      "key": "i-data-engineer", "employer": "indus",
+      "title": "Python Data Engineer",
+      "description": "Build and run the pipelines that feed our clients' reporting and machine learning work. Airflow, AWS and plenty of SQL.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Karachi", "experienceLevel": "Mid",
+      "salaryRange": "PKR 280,000 - 350,000", "postedDaysAgo": 12, "deadlineInDays": 18,
+      "skills": ["Python", "SQL", "Apache Airflow", "AWS", "ETL"]
+    },
+    {
+      "key": "i-flutter-junior", "employer": "indus",
+      "title": "Flutter Mobile Developer",
+      "description": "Work on customer-facing mobile apps for a telecom client. You will build screens, integrate REST APIs and ship releases to both app stores.",
+      "jobType": "FullTime", "jobLocation": "OnSite", "city": "Karachi", "experienceLevel": "Junior",
+      "salaryRange": "PKR 130,000 - 180,000", "postedDaysAgo": 7,
+      "skills": ["Flutter", "Dart", "Firebase", "REST APIs"]
+    },
+    {
+      "key": "i-ml-senior", "employer": "indus",
+      "title": "Machine Learning Engineer",
+      "description": "Take models from notebook to production: training pipelines, monitoring and retraining for credit-scoring and churn models.",
+      "jobType": "FullTime", "jobLocation": "Remote", "city": "Karachi", "experienceLevel": "Senior",
+      "salaryRange": "PKR 500,000 - 700,000", "postedDaysAgo": 18, "deadlineInDays": 12,
+      "skills": ["Python", "PyTorch", "Machine Learning", "MLOps", "SQL"]
+    },
+    {
+      "key": "i-support", "employer": "indus",
+      "title": "Technical Support Associate",
+      "description": "Hourly evening-shift role supporting our clients' internal users with access, network and Windows issues.",
+      "jobType": "HourBased", "jobLocation": "OnSite", "city": "Karachi", "experienceLevel": "Entry",
+      "salaryRange": "PKR 900 per hour", "postedDaysAgo": 25, "deadlineInDays": -1,
+      "skills": ["Customer Support", "Windows", "Networking"]
+    },
+
+    {
+      "key": "r-uiux", "employer": "ravi",
+      "title": "UI/UX Designer",
+      "description": "Design web and mobile experiences for e-commerce and fintech clients, from user research to high-fidelity prototypes in Figma.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Lahore", "experienceLevel": "Mid",
+      "salaryRange": "PKR 180,000 - 250,000", "postedDaysAgo": 10, "deadlineInDays": 20,
+      "skills": ["Figma", "UI Design", "UX Research", "Prototyping"]
+    },
+    {
+      "key": "r-laravel", "employer": "ravi",
+      "title": "Laravel Developer",
+      "description": "Build and maintain client websites and admin panels in Laravel and MySQL.",
+      "jobType": "FullTime", "jobLocation": "OnSite", "city": "Lahore", "experienceLevel": "Junior",
+      "salaryRange": "PKR 110,000 - 150,000", "postedDaysAgo": 6,
+      "skills": ["PHP", "Laravel", "MySQL", "JavaScript"]
+    },
+    {
+      "key": "r-marketing", "employer": "ravi",
+      "title": "Digital Marketing Specialist",
+      "description": "Part-time role running SEO and Google Ads campaigns for three retail brands, with monthly reporting.",
+      "jobType": "PartTime", "jobLocation": "Remote", "city": "Lahore", "experienceLevel": "Junior",
+      "salaryRange": "PKR 70,000 - 90,000", "postedDaysAgo": 15, "deadlineInDays": 10,
+      "skills": ["SEO", "Google Ads", "Content Writing", "Analytics"]
+    },
+    {
+      "key": "r-fullstack", "employer": "ravi",
+      "title": "Full Stack JavaScript Developer",
+      "description": "Build web products end to end with Node.js, React and MongoDB for startup clients.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Lahore", "experienceLevel": "Mid",
+      "salaryRange": "PKR 250,000 - 320,000", "postedDaysAgo": 22, "closedDaysAgo": 2,
+      "skills": ["Node.js", "React", "MongoDB", "TypeScript", "REST APIs"]
+    },
+
+    {
+      "key": "k-cloud", "employer": "khyber",
+      "title": "Cloud Engineer (Azure)",
+      "description": "Design and automate Azure environments for our managed-services customers with Terraform and Kubernetes.",
+      "jobType": "FullTime", "jobLocation": "Remote", "city": "Peshawar", "experienceLevel": "Mid",
+      "salaryRange": "PKR 300,000 - 380,000", "postedDaysAgo": 11, "deadlineInDays": 19,
+      "skills": ["Azure", "Terraform", "Kubernetes", "Docker", "Linux"]
+    },
+    {
+      "key": "k-network", "employer": "khyber",
+      "title": "Network Administrator",
+      "description": "Keep customer networks and Windows servers healthy: monitoring, troubleshooting and on-site visits around Peshawar.",
+      "jobType": "FullTime", "jobLocation": "OnSite", "city": "Peshawar", "experienceLevel": "Junior",
+      "salaryRange": "PKR 100,000 - 140,000", "postedDaysAgo": 16, "deadlineInDays": 14,
+      "skills": ["Networking", "Linux", "Windows Server", "Cisco"]
+    },
+    {
+      "key": "k-java", "employer": "khyber",
+      "title": "Junior Java Developer",
+      "description": "Fresh graduates welcome. Help build internal tools in Java and Spring Boot with mentoring from our senior developers.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Peshawar", "experienceLevel": "Entry",
+      "salaryRange": "PKR 80,000 - 110,000", "postedDaysAgo": 4, "deadlineInDays": 26,
+      "skills": ["Java", "Spring Boot", "SQL", "Git"]
+    },
+
+    {
+      "key": "c-powerbi", "employer": "chenab",
+      "title": "Power BI Analyst",
+      "description": "Turn production and sales data from textile mills into clear Power BI dashboards for management.",
+      "jobType": "FullTime", "jobLocation": "OnSite", "city": "Faisalabad", "experienceLevel": "Junior",
+      "salaryRange": "PKR 120,000 - 160,000", "postedDaysAgo": 13, "deadlineInDays": 17,
+      "skills": ["Power BI", "SQL", "Excel", "Data Analysis"]
+    },
+    {
+      "key": "c-odoo", "employer": "chenab",
+      "title": "ERP Consultant (Odoo)",
+      "description": "Lead Odoo implementations for manufacturing clients: gather requirements, configure modules and write custom Python add-ons.",
+      "jobType": "Contract", "jobLocation": "Hybrid", "city": "Faisalabad", "experienceLevel": "Senior",
+      "salaryRange": "PKR 350,000 - 450,000", "postedDaysAgo": 19, "deadlineInDays": 11,
+      "skills": ["Odoo", "Python", "PostgreSQL", "Business Analysis"]
+    },
+    {
+      "key": "c-data-entry", "employer": "chenab",
+      "title": "Data Entry Operator",
+      "description": "Part-time role entering and checking production records. Accuracy and speed in Excel required.",
+      "jobType": "PartTime", "jobLocation": "OnSite", "city": "Faisalabad", "experienceLevel": "Entry",
+      "salaryRange": "PKR 45,000 - 55,000", "postedDaysAgo": 28, "deadlineInDays": -5,
+      "skills": ["Excel", "Typing", "Data Entry"]
+    },
+
+    {
+      "key": "p-node", "employer": "potohar",
+      "title": "Backend Developer (Node.js)",
+      "description": "Build payment and wallet APIs in Node.js and PostgreSQL where correctness and audit trails really matter.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Rawalpindi", "experienceLevel": "Mid",
+      "salaryRange": "PKR 230,000 - 300,000", "postedDaysAgo": 8, "deadlineInDays": 22,
+      "skills": ["Node.js", "PostgreSQL", "Redis", "Docker", "REST APIs"]
+    },
+    {
+      "key": "p-ios", "employer": "potohar",
+      "title": "iOS Developer",
+      "description": "Own our iOS wallet app in Swift and SwiftUI, from new features to App Store releases.",
+      "jobType": "FullTime", "jobLocation": "OnSite", "city": "Rawalpindi", "experienceLevel": "Senior",
+      "salaryRange": "PKR 400,000 - 520,000", "postedDaysAgo": 17, "deadlineInDays": 13,
+      "skills": ["Swift", "SwiftUI", "iOS", "REST APIs"]
+    },
+    {
+      "key": "p-security", "employer": "potohar",
+      "title": "Information Security Analyst",
+      "description": "Monitor alerts, run vulnerability assessments and help us meet State Bank security requirements.",
+      "jobType": "FullTime", "jobLocation": "OnSite", "city": "Islamabad", "experienceLevel": "Mid",
+      "salaryRange": "PKR 280,000 - 360,000", "postedDaysAgo": 21, "deadlineInDays": 9,
+      "skills": ["Cybersecurity", "SIEM", "Networking", "Linux"]
+    },
+    {
+      "key": "p-ba", "employer": "potohar",
+      "title": "Business Analyst",
+      "description": "Translate merchant and compliance needs into clear requirements for the product teams.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Rawalpindi", "experienceLevel": "Junior",
+      "salaryRange": "PKR 140,000 - 190,000", "postedDaysAgo": 35, "closedDaysAgo": 10,
+      "skills": ["Business Analysis", "SQL", "Jira", "Requirements Gathering"]
+    },
+
+    {
+      "key": "s-android", "employer": "sutlej",
+      "title": "Android Developer (Kotlin)",
+      "description": "Build the offline-first Android app farmers use in the field, in Kotlin with Jetpack Compose.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Multan", "experienceLevel": "Junior",
+      "salaryRange": "PKR 110,000 - 150,000", "postedDaysAgo": 9, "deadlineInDays": 21,
+      "skills": ["Kotlin", "Android", "Jetpack Compose", "Firebase"]
+    },
+    {
+      "key": "s-gis", "employer": "sutlej",
+      "title": "GIS Analyst",
+      "description": "Contract role mapping farm boundaries and crop health from satellite imagery with QGIS and Python.",
+      "jobType": "Contract", "jobLocation": "OnSite", "city": "Multan", "experienceLevel": "Mid",
+      "salaryRange": "PKR 160,000 - 210,000", "postedDaysAgo": 14, "deadlineInDays": 16,
+      "skills": ["GIS", "QGIS", "Python", "Remote Sensing"]
+    },
+    {
+      "key": "s-iot", "employer": "sutlej",
+      "title": "IoT Firmware Engineer",
+      "description": "Write firmware for low-power soil sensors and the MQTT link that brings their data home.",
+      "jobType": "FullTime", "jobLocation": "OnSite", "city": "Multan", "experienceLevel": "Mid",
+      "salaryRange": "PKR 200,000 - 270,000", "postedDaysAgo": 3,
+      "skills": ["C", "Embedded Systems", "IoT", "MQTT"]
+    },
+
+    {
+      "key": "h-dotnet", "employer": "clifton",
+      "title": "Healthcare Software Developer (.NET)",
+      "description": "Extend our hospital information system and its lab integrations (HL7) in ASP.NET Core on Azure.",
+      "jobType": "FullTime", "jobLocation": "Hybrid", "city": "Karachi", "experienceLevel": "Mid",
+      "salaryRange": "PKR 260,000 - 340,000", "postedDaysAgo": 12, "deadlineInDays": 18,
+      "skills": ["C#", "ASP.NET Core", "SQL Server", "HL7", "Azure"]
+    },
+    {
+      "key": "h-dba", "employer": "clifton",
+      "title": "Database Administrator",
+      "description": "Keep patient databases fast, backed up and recoverable across twenty clinics.",
+      "jobType": "FullTime", "jobLocation": "OnSite", "city": "Karachi", "experienceLevel": "Senior",
+      "salaryRange": "PKR 380,000 - 480,000", "postedDaysAgo": 24, "deadlineInDays": 6,
+      "skills": ["SQL Server", "Performance Tuning", "PostgreSQL", "Backup and Recovery"]
+    },
+    {
+      "key": "h-writer", "employer": "clifton",
+      "title": "Technical Writer",
+      "description": "Part-time, remote. Write user guides and API documentation for clinic staff and integration partners.",
+      "jobType": "PartTime", "jobLocation": "Remote", "city": "Karachi", "experienceLevel": "Junior",
+      "salaryRange": "PKR 80,000 - 100,000", "postedDaysAgo": 6, "deadlineInDays": 24,
+      "skills": ["Technical Writing", "Markdown", "API Documentation"]
+    }
+  ],
+
+  "candidates": [
+    {
+      "key": "ayesha", "email": "jobseeker@demo.jobboard.test", "isPublicDemo": true,
+      "fullName": "Ayesha Khan", "headline": "Junior .NET Developer",
+      "summary": "Software engineering graduate with two years building ASP.NET Core APIs and small React front ends. Enjoys clean architecture and well-tested code.",
+      "city": "Islamabad", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/ayesha-khan.pdf",
+      "yearsOfExperience": 2, "experienceLevel": "Junior",
+      "skills": ["C#", "ASP.NET Core", "SQL Server", "Entity Framework Core", "Git", "React"],
+      "education": [
+        { "institution": "National University of Sciences and Technology (NUST)", "degree": "BS", "fieldOfStudy": "Software Engineering", "startDate": "2019-09-01", "endDate": "2023-06-30", "description": "Final-year project: a clinic appointment system in ASP.NET Core." },
+        { "institution": "Islamabad Model College for Girls", "degree": "Intermediate (FSc)", "fieldOfStudy": "Pre-Engineering", "startDate": "2017-08-15", "endDate": "2019-06-30" }
+      ]
+    },
+    {
+      "key": "hamza", "email": "hamza.siddiqui@demo.jobboard.test",
+      "fullName": "Hamza Siddiqui", "headline": "Senior Backend Engineer",
+      "summary": "Seven years designing .NET services on Azure for e-commerce and logistics.",
+      "city": "Karachi", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/hamza-siddiqui.pdf",
+      "yearsOfExperience": 7, "experienceLevel": "Senior",
+      "skills": ["C#", "ASP.NET Core", "Azure", "Microservices", "Docker", "SQL Server"],
+      "education": [
+        { "institution": "FAST National University of Computer and Emerging Sciences, Karachi", "degree": "BS", "fieldOfStudy": "Computer Science", "startDate": "2013-09-01", "endDate": "2017-06-30" }
+      ]
+    },
+    {
+      "key": "fatima", "email": "fatima.malik@demo.jobboard.test",
+      "fullName": "Fatima Malik", "headline": "Product Designer",
+      "summary": "Designs mobile and web products, from research interviews to polished Figma prototypes.",
+      "city": "Lahore", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/fatima-malik.pdf",
+      "yearsOfExperience": 3, "experienceLevel": "Mid",
+      "skills": ["Figma", "UI Design", "UX Research", "Prototyping"],
+      "education": [
+        { "institution": "National College of Arts", "degree": "BFA", "fieldOfStudy": "Communication Design", "startDate": "2016-09-01", "endDate": "2020-06-30" }
+      ]
+    },
+    {
+      "key": "bilal", "email": "bilal.ahmed@demo.jobboard.test",
+      "fullName": "Bilal Ahmed", "headline": "Node.js Backend Developer",
+      "city": "Rawalpindi", "country": "Pakistan",
+      "yearsOfExperience": 4, "experienceLevel": "Mid",
+      "skills": ["Node.js", "PostgreSQL", "Docker", "REST APIs", "TypeScript", "React"],
+      "education": [
+        { "institution": "COMSATS University Islamabad", "degree": "BS", "fieldOfStudy": "Computer Science", "startDate": "2015-09-01", "endDate": "2019-06-30" }
+      ]
+    },
+    {
+      "key": "zainab", "email": "zainab.hussain@demo.jobboard.test",
+      "fullName": "Zainab Hussain", "headline": "Data Engineer",
+      "summary": "Builds reliable data pipelines; currently studying for an MS in Data Science alongside work.",
+      "city": "Karachi", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/zainab-hussain.pdf",
+      "yearsOfExperience": 3, "experienceLevel": "Mid",
+      "skills": ["Python", "SQL", "Apache Airflow", "AWS", "ETL", "Power BI"],
+      "education": [
+        { "institution": "Institute of Business Administration (IBA), Karachi", "degree": "MS", "fieldOfStudy": "Data Science", "startDate": "2024-09-01", "description": "Evening programme, in progress." },
+        { "institution": "Institute of Business Administration (IBA), Karachi", "degree": "BS", "fieldOfStudy": "Computer Science", "startDate": "2016-09-01", "endDate": "2020-06-30" }
+      ]
+    },
+    {
+      "key": "usman", "email": "usman.tariq@demo.jobboard.test",
+      "fullName": "Usman Tariq", "headline": "Cloud and DevOps Engineer",
+      "city": "Peshawar", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/usman-tariq.pdf",
+      "yearsOfExperience": 5, "experienceLevel": "Mid",
+      "skills": ["Azure", "Terraform", "Kubernetes", "Docker", "Linux"],
+      "education": [
+        { "institution": "University of Engineering and Technology (UET), Peshawar", "degree": "BSc", "fieldOfStudy": "Computer Systems Engineering", "startDate": "2014-09-01", "endDate": "2018-06-30" }
+      ]
+    },
+    {
+      "key": "sana", "email": "sana.iqbal@demo.jobboard.test",
+      "fullName": "Sana Iqbal", "headline": "Data Analyst",
+      "summary": "Statistics graduate who loves turning messy spreadsheets into clear dashboards.",
+      "city": "Faisalabad", "country": "Pakistan",
+      "yearsOfExperience": 1, "experienceLevel": "Junior",
+      "skills": ["Power BI", "SQL", "Excel", "Data Analysis", "Python"],
+      "education": [
+        { "institution": "Government College University Faisalabad", "degree": "BS", "fieldOfStudy": "Statistics", "startDate": "2019-09-01", "endDate": "2023-06-30" }
+      ]
+    },
+    {
+      "key": "ali", "email": "ali.raza@demo.jobboard.test",
+      "fullName": "Ali Raza", "headline": "Android Developer",
+      "city": "Multan", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/ali-raza.pdf",
+      "yearsOfExperience": 2, "experienceLevel": "Junior",
+      "skills": ["Kotlin", "Android", "Jetpack Compose", "Firebase", "Java"],
+      "education": [
+        { "institution": "Bahauddin Zakariya University", "degree": "BS", "fieldOfStudy": "Information Technology", "startDate": "2018-09-01", "endDate": "2022-06-30" }
+      ]
+    },
+    {
+      "key": "maryam", "email": "maryam.javed@demo.jobboard.test",
+      "fullName": "Maryam Javed", "headline": "Full Stack JavaScript Developer",
+      "city": "Lahore", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/maryam-javed.pdf",
+      "yearsOfExperience": 3, "experienceLevel": "Mid",
+      "skills": ["JavaScript", "React", "Node.js", "MongoDB", "TypeScript"],
+      "education": [
+        { "institution": "Lahore University of Management Sciences (LUMS)", "degree": "BS", "fieldOfStudy": "Computer Science", "startDate": "2017-09-01", "endDate": "2021-06-30" }
+      ]
+    },
+    {
+      "key": "hassan", "email": "hassan.qureshi@demo.jobboard.test",
+      "fullName": "Hassan Qureshi", "headline": "Machine Learning Engineer",
+      "summary": "Six years shipping ML systems for fintech: credit scoring, fraud detection and the pipelines behind them.",
+      "city": "Islamabad", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/hassan-qureshi.pdf",
+      "yearsOfExperience": 6, "experienceLevel": "Senior",
+      "skills": ["Python", "PyTorch", "Machine Learning", "MLOps", "SQL"],
+      "education": [
+        { "institution": "Lahore University of Management Sciences (LUMS)", "degree": "MS", "fieldOfStudy": "Computer Science", "startDate": "2016-09-01", "endDate": "2018-06-30" },
+        { "institution": "National University of Sciences and Technology (NUST)", "degree": "BE", "fieldOfStudy": "Electrical Engineering", "startDate": "2012-09-01", "endDate": "2016-06-30" }
+      ]
+    },
+    {
+      "key": "hira", "email": "hira.shah@demo.jobboard.test",
+      "fullName": "Hira Shah", "headline": "Flutter Developer (fresh graduate)",
+      "city": "Karachi", "country": "Pakistan",
+      "yearsOfExperience": 0, "experienceLevel": "Entry",
+      "skills": ["Flutter", "Dart", "Firebase", "Git"],
+      "education": [
+        { "institution": "Sir Syed University of Engineering and Technology", "degree": "BS", "fieldOfStudy": "Software Engineering", "startDate": "2020-09-01", "endDate": "2024-06-30" }
+      ]
+    },
+    {
+      "key": "omar", "email": "omar.farooq@demo.jobboard.test",
+      "fullName": "Omar Farooq", "headline": "QA Automation Engineer",
+      "city": "Islamabad", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/omar-farooq.pdf",
+      "yearsOfExperience": 4, "experienceLevel": "Mid",
+      "skills": ["Selenium", "Playwright", "C#", "API Testing", "Jira"],
+      "education": [
+        { "institution": "Air University", "degree": "BS", "fieldOfStudy": "Computer Science", "startDate": "2014-09-01", "endDate": "2018-06-30" }
+      ]
+    },
+    {
+      "key": "mehwish", "email": "mehwish.aslam@demo.jobboard.test",
+      "fullName": "Mehwish Aslam", "headline": "Digital Marketer and Writer",
+      "city": "Lahore", "country": "Pakistan",
+      "yearsOfExperience": 2, "experienceLevel": "Junior",
+      "skills": ["SEO", "Google Ads", "Content Writing", "Analytics"],
+      "education": [
+        { "institution": "University of the Punjab", "degree": "BBA", "fieldOfStudy": "Marketing", "startDate": "2017-09-01", "endDate": "2021-06-30" }
+      ]
+    },
+    {
+      "key": "danish", "email": "danish.ali@demo.jobboard.test",
+      "fullName": "Danish Ali", "headline": "Network and Systems Administrator",
+      "city": "Peshawar", "country": "Pakistan",
+      "yearsOfExperience": 1, "experienceLevel": "Entry",
+      "skills": ["Networking", "Linux", "Windows Server", "Cisco"],
+      "education": [
+        { "institution": "Islamia College Peshawar", "degree": "BS", "fieldOfStudy": "Computer Science", "startDate": "2019-09-01", "endDate": "2023-06-30" }
+      ]
+    },
+    {
+      "key": "rabia", "email": "rabia.anwar@demo.jobboard.test",
+      "fullName": "Rabia Anwar", "headline": "Senior Database Administrator",
+      "summary": "Nine years keeping SQL Server estates fast and recoverable in banking and healthcare.",
+      "city": "Karachi", "country": "Pakistan", "cvUrl": "https://cv.demo.jobboard.test/rabia-anwar.pdf",
+      "yearsOfExperience": 9, "experienceLevel": "Senior",
+      "skills": ["SQL Server", "Performance Tuning", "PostgreSQL", "Backup and Recovery", "Azure"],
+      "education": [
+        { "institution": "NED University of Engineering and Technology", "degree": "BE", "fieldOfStudy": "Computer Systems Engineering", "startDate": "2010-09-01", "endDate": "2014-06-30" }
+      ]
+    }
+  ],
+
+  "applications": [
+    { "candidate": "ayesha", "job": "m-dotnet-junior", "appliedDaysAgo": 12, "path": ["UnderReview", "Shortlisted", "Interview"],
+      "coverLetter": "I have spent two years building ASP.NET Core APIs with EF Core and SQL Server, and your logistics product is exactly the kind of system I want to grow on. I would love to learn from your senior team." },
+    { "candidate": "ayesha", "job": "h-dotnet", "appliedDaysAgo": 10, "path": ["UnderReview"],
+      "coverLetter": "My final-year project was a clinic appointment system, so healthcare software is close to my heart." },
+    { "candidate": "ayesha", "job": "m-react-mid", "appliedDaysAgo": 7, "path": [] },
+    { "candidate": "ayesha", "job": "k-java", "appliedDaysAgo": 3, "path": [] },
+    { "candidate": "ayesha", "job": "r-fullstack", "appliedDaysAgo": 20, "path": ["UnderReview", "Rejected"] },
+    { "candidate": "ayesha", "job": "m-qa-mid", "appliedDaysAgo": 25, "path": ["Withdrawn"] },
+
+    { "candidate": "hira", "job": "m-dotnet-junior", "appliedDaysAgo": 10, "path": ["UnderReview"] },
+    { "candidate": "bilal", "job": "m-dotnet-junior", "appliedDaysAgo": 13, "path": ["Rejected"] },
+    { "candidate": "sana", "job": "m-dotnet-junior", "appliedDaysAgo": 9, "path": [] },
+    { "candidate": "ali", "job": "m-dotnet-junior", "appliedDaysAgo": 11, "path": ["UnderReview", "Shortlisted"],
+      "coverLetter": "I build Android apps in Kotlin today and have been learning C# and ASP.NET Core in my own time. I am ready to move to backend work." },
+
+    { "candidate": "hamza", "job": "m-backend-senior", "appliedDaysAgo": 18, "path": ["UnderReview", "Shortlisted", "Interview", "Offered"],
+      "coverLetter": "I led the split of a .NET monolith into services on Azure at my current company and would be glad to do the same for your shipment platform." },
+    { "candidate": "rabia", "job": "m-backend-senior", "appliedDaysAgo": 15, "path": ["UnderReview", "Rejected"] },
+    { "candidate": "usman", "job": "m-backend-senior", "appliedDaysAgo": 16, "path": ["UnderReview"] },
+
+    { "candidate": "maryam", "job": "m-react-mid", "appliedDaysAgo": 8, "path": ["UnderReview", "Shortlisted"] },
+    { "candidate": "bilal", "job": "m-react-mid", "appliedDaysAgo": 6, "path": [] },
+
+    { "candidate": "omar", "job": "m-qa-mid", "appliedDaysAgo": 28, "path": ["UnderReview", "Shortlisted", "Interview", "Offered", "Hired"],
+      "coverLetter": "I have built Playwright and Selenium suites in C# for two products and can have a regression suite running in your CI within the first month." },
+
+    { "candidate": "danish", "job": "m-devops-intern", "appliedDaysAgo": 40, "path": ["UnderReview", "Shortlisted", "Interview", "Offered", "Hired"] },
+    { "candidate": "usman", "job": "m-devops-intern", "appliedDaysAgo": 38, "path": ["Rejected"] },
+
+    { "candidate": "hamza", "job": "m-eng-manager", "appliedDaysAgo": 4, "path": [] },
+
+    { "candidate": "zainab", "job": "i-data-engineer", "appliedDaysAgo": 11, "path": ["UnderReview", "Shortlisted", "Interview"] },
+    { "candidate": "sana", "job": "i-data-engineer", "appliedDaysAgo": 10, "path": ["Rejected"] },
+    { "candidate": "hira", "job": "i-flutter-junior", "appliedDaysAgo": 6, "path": ["UnderReview"],
+      "coverLetter": "My final-year project was a Flutter app with Firebase sign-in and offline sync. I would love to work on apps that millions of people use." },
+    { "candidate": "hassan", "job": "i-ml-senior", "appliedDaysAgo": 16, "path": ["UnderReview", "Shortlisted", "Interview", "Offered"] },
+    { "candidate": "danish", "job": "i-support", "appliedDaysAgo": 20, "path": ["UnderReview", "Rejected"] },
+
+    { "candidate": "fatima", "job": "r-uiux", "appliedDaysAgo": 9, "path": ["UnderReview", "Shortlisted"] },
+    { "candidate": "mehwish", "job": "r-marketing", "appliedDaysAgo": 13, "path": ["UnderReview", "Shortlisted", "Interview"] },
+    { "candidate": "maryam", "job": "r-fullstack", "appliedDaysAgo": 21, "path": ["UnderReview", "Shortlisted", "Interview", "Offered", "Hired"] },
+
+    { "candidate": "usman", "job": "k-cloud", "appliedDaysAgo": 10, "path": ["UnderReview", "Shortlisted", "Interview"] },
+    { "candidate": "danish", "job": "k-network", "appliedDaysAgo": 14, "path": [] },
+
+    { "candidate": "sana", "job": "c-powerbi", "appliedDaysAgo": 12, "path": ["UnderReview", "Shortlisted"] },
+    { "candidate": "mehwish", "job": "c-data-entry", "appliedDaysAgo": 26, "path": ["UnderReview", "Withdrawn"] },
+
+    { "candidate": "bilal", "job": "p-node", "appliedDaysAgo": 7, "path": ["UnderReview", "Shortlisted", "Interview"] },
+    { "candidate": "omar", "job": "p-security", "appliedDaysAgo": 19, "path": ["UnderReview", "Rejected"] },
+    { "candidate": "zainab", "job": "p-ba", "appliedDaysAgo": 30, "path": ["UnderReview", "Shortlisted", "Withdrawn"] },
+
+    { "candidate": "ali", "job": "s-android", "appliedDaysAgo": 8, "path": ["UnderReview", "Shortlisted", "Interview"] },
+
+    { "candidate": "hamza", "job": "h-dotnet", "appliedDaysAgo": 11, "path": ["UnderReview", "Shortlisted"] },
+    { "candidate": "rabia", "job": "h-dba", "appliedDaysAgo": 20, "path": ["UnderReview", "Shortlisted", "Interview", "Offered", "Withdrawn"],
+      "coverLetter": "I have run SQL Server for a hospital group of similar size and know how much backups and recovery drills matter for patient data." },
+    { "candidate": "mehwish", "job": "h-writer", "appliedDaysAgo": 5, "path": [] }
+  ]
+}

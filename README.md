@@ -123,6 +123,30 @@ Ready-to-run requests for every flow are in [`JobBoard.Api/JobBoard.Api.http`](J
    dotnet test
    ```
 
+## Demo data
+
+A realistic, fictional data set (8 companies in Pakistani cities, 30 jobs with skills, 15 candidates with skills and education, 38 applications in every status with their history) lives in [`JobBoard.Infrastructure/Seeding/demo-data.json`](JobBoard.Infrastructure/Seeding/demo-data.json). Dates are relative, so the data looks fresh whenever it is seeded.
+
+1. Choose a password for all demo accounts (it must pass Identity's rules) and keep it out of the repository:
+   ```bash
+   cd JobBoard.Api
+   dotnet user-secrets set "DemoSeed:Password" "<demo password>"
+   ```
+2. With the database migrated, seed once. The command seeds and exits; the API does not start:
+   ```bash
+   dotnet run --project JobBoard.Api -- --seed-demo-data
+   ```
+   Running it again is safe: existing accounts, profiles, jobs and applications are skipped.
+
+Demo logins (password: the one you set):
+
+| Role | Email |
+| --- | --- |
+| Employer | `employer@demo.jobboard.test` (Margalla Systems: 6 jobs, applicants in every stage) |
+| Job seeker | `jobseeker@demo.jobboard.test` (Ayesha Khan: full profile, 6 applications) |
+
+Lockout is switched off for these two accounts so visitors can't lock them; rate limiting still applies. Every other seeded user has the same password.
+
 ## Deployment (Azure)
 
 - **Azure App Service** (Windows, .NET 10, F1) hosts the API; **Azure SQL Database** (free offer) holds the data. All migrations are applied to the Azure database.

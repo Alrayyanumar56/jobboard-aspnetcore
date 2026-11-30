@@ -1,6 +1,7 @@
 using JobBoard.Application.Interfaces;
 using JobBoard.Infrastructure.Data;
 using JobBoard.Infrastructure.Repositories;
+using JobBoard.Infrastructure.Seeding;
 using JobBoard.Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -62,6 +63,9 @@ namespace JobBoard.Infrastructure
             services.AddScoped<IJWTService, JWTService>();
 
             services.AddScoped<RoleInitializer>();
+
+            // Only used by `--seed-demo-data` (see Program.cs).
+            services.AddScoped<DemoDataSeeder>();
 
             return services;
         }

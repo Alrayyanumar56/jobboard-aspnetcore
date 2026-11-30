@@ -21,11 +21,14 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
-  <!-- Tests target the business rules and handlers only (Domain + Application), using in-memory fake
-       repositories. No database, no web server: they run in milliseconds and test OUR logic. -->
+  <!-- Tests target the business rules and handlers (Domain + Application), using in-memory fake
+       repositories. No database, no web server: they run in milliseconds and test OUR logic.
+       Infrastructure is referenced ONLY so DemoDataTests can load and validate the embedded demo data;
+       no test uses the DbContext or a database. -->
   <ItemGroup>
     <ProjectReference Include="..\JobBoard.Application\JobBoard.Application.csproj" />
     <ProjectReference Include="..\JobBoard.Domain\JobBoard.Domain.csproj" />
+    <ProjectReference Include="..\JobBoard.Infrastructure\JobBoard.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

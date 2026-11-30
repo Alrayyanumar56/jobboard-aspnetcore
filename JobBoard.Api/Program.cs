@@ -9,7 +9,11 @@ using System.Text.Json.Serialization;
 
 
 
-var builder = WebApplication.CreateBuilder(args);
+// `dotnet run --project JobBoard.Api -- --seed-demo-data` seeds the demo data and exits (see the
+// seeding block below). The flag is taken out of args before they reach the configuration system.
+const string SeedDemoDataFlag = "--seed-demo-data";
+var seedDemoData = args.Contains(SeedDemoDataFlag);
+var builder = WebApplication.CreateBuilder(args.Where(a => a != SeedDemoDataFlag).ToArray());
 
 // Add services to the container.
 
@@ -111,6 +115,18 @@ using (var scope = app.Services.CreateScope())
     {
         app.Logger.LogCritical(ex, "Role initialization failed at startup. Check the database connection.");
     }
+}
+
+// One-off demo data seeding: runs ONLY when started with --seed-demo-data, then exits without starting
+// the web server. The shared demo password comes from configuration (User Secrets locally, an App
+// Service setting on Azure), never from the repository. Safe to run again: existing rows are skipped.
+if (seedDemoData)
+{
+    var demoPassword = RequireSetting(app.Configuration, "DemoSeed:Password");
+    using var scope = app.Services.CreateScope();
+    var seeder = scope.ServiceProvider.GetRequiredService<JobBoard.Infrastructure.Seeding.DemoDataSeeder>();
+    await seeder.SeedAsync(demoPassword, DateTimeOffset.UtcNow);
+    return;
 }
 
 // Configure the HTTP request pipeline.

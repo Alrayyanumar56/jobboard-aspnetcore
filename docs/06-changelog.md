@@ -131,3 +131,9 @@ Check this FIRST when sitting down after any gap of more than a couple days.
 * Did: Normalized `Skill` table with `JobSkill` / `CandidateProfileSkill` links, skills on job and profile commands/responses, `GET /api/Skill?search=`.
 * Did: Tests for skill normalization, deadline rules, skills/company name, cover letter, employer-profile ownership, URL/experience validation.
 * Next: Generate and apply the migration, retest in Swagger, then batch 3 (demo data + seeder).
+
+### [2026-11-30] — Backend gaps, batch 3 (demo data, no migration)
+* Did: `Seeding/demo-data.json`: 8 fictional companies, 30 jobs, 15 candidates with education and skills, 38 applications covering every status, with status history.
+* Did: `DemoDataSeeder` + `--seed-demo-data` flag; password from `DemoSeed:Password`; re-runnable; lockout off for the two public demo accounts.
+* Did: `DemoDataValidator` and `DemoDataTests` (the file passes every rule; the validator catches skipped stages, late applications, bad references, bad skills and URLs).
+* Next: Set `DemoSeed:Password`, seed locally, check the demo accounts in Swagger; seed Azure if wanted.
